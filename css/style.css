@@ -1094,7 +1094,7 @@ select.form-select {
 
 .house-row {
   display: grid;
-  grid-template-columns: repeat(var(--houses, 4), 1fr);
+  grid-template-columns: repeat(var(--houses, 4), minmax(0, 1fr));
   gap: clamp(8px, 2vw, 22px);
 }
 
@@ -1153,6 +1153,43 @@ button.house:focus-visible {
   margin-top: -2px;
   font-size: clamp(11px, 2.2vw, 16px);
   font-weight: 700;
+}
+
+/* Beispielbilder am Wortfeld-Haus: zeigen ohne Lesen, was hineingehört */
+.house-examples {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  padding: 4px;
+  background: var(--teller);
+  border: var(--rand-breite) solid var(--dunkelblau);
+  border-radius: var(--rundung);
+}
+
+.house-examples img {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 80px;
+  height: clamp(36px, 8vh, 80px);
+  object-fit: contain;
+}
+
+/* Wortfeld-Häuser: flacheres Dach und engere Abstände, damit die Bilder Platz haben */
+.house-field .house-roof {
+  height: clamp(28px, 5vh, 60px);
+}
+
+.house-field .house-body {
+  gap: 4px;
+  padding: 6px 4px;
+}
+
+/* Auf schmalen Bildschirmen nur ein Bild, dafür gut erkennbar */
+@media (max-width: 600px) {
+  .house-examples img + img {
+    display: none;
+  }
 }
 
 .house-items {

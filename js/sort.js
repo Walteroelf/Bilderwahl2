@@ -100,13 +100,23 @@ function startHouseGame(set, words) {
 }
 
 /*
-  Sortieren nach Wortfeldern. fields: [{ id, name }]
+  Beispielbilder, die am Haus zeigen, was hineingehört (auch ohne Lesen):
+  die ersten Bilder des Wortfelds. Sie werden in der Runde nicht abgefragt,
+  damit nicht einfach das gleiche Bild gesucht werden kann – außer das
+  Wortfeld ist so klein, dass sonst nichts übrig bliebe.
+*/
+function pickHouseExamples(words) {
+  const examples = words.slice(0, words.length >= 6 ? 3 : 1);
+  return { shown: examples, reserved: words.length >= 3 ? examples : [] };
+}
+
+/*
+  Sortieren nach Wortfeldern. bins: siehe buildFieldBins
   Wörter, die in mehreren der gewählten Wortfelder vorkommen, werden
   ausgelassen – sonst gäbe es zwei richtige Häuser.
 */
 function startFieldSortGame(set, words, bins) {
   sortMode = "fields";
-  sortBins = bins;
 
   const counts = {};
   words.forEach(word => {
@@ -115,8 +125,15 @@ function startFieldSortGame(set, words, bins) {
   });
 
   const unique = words.filter(word => counts[(word.form || "") + "|" + word.noun.toLowerCase()] === 1);
+  const reserved = new Set();
 
-  return startSession(sortExercise, set, words, { statPrefix: false, words: unique });
+  sortBins = bins.map(bin => {
+    const examples = pickHouseExamples(unique.filter(word => word.setId === bin.id));
+    examples.reserved.forEach(word => reserved.add(word));
+    return { ...bin, examples: examples.shown };
+  });
+
+  return startSession(sortExercise, set, words, { statPrefix: false, words: unique.filter(word => !reserved.has(word)) });
 }
 
 function buildFieldBins(items) {
@@ -142,6 +159,7 @@ function renderHouses() {
     (bin.color ? " style=\"--house-color: " + bin.color + "\"" : "") + ">" +
     "<span class=\"house-roof\"></span>" +
     "<span class=\"house-body\">" +
+    buildHouseExamples(bin) +
     "<span class=\"house-label" + (sortMode === "fields" ? " house-label-small" : "") + "\">" + escapeHtml(bin.label) + "</span>" +
     (bin.sublabel ? "<span class=\"house-sublabel\">" + escapeHtml(bin.sublabel) + "</span>" : "") +
     "<span class=\"house-items\"></span>" +
@@ -155,6 +173,15 @@ function renderHouses() {
       answerHouse(house.dataset.bin);
     });
   });
+}
+
+// Beispielbilder eines Wortfeld-Hauses (die Bild-Adressen gibt die Runde am Ende wieder frei)
+function buildHouseExamples(bin) {
+  if (!bin.examples || bin.examples.length === 0) return "";
+
+  return "<span class=\"house-examples\">" + prepareItems(bin.examples).map(example =>
+    "<img src=\"" + example.url + "\" alt=\"\" draggable=\"false\" />"
+  ).join("") + "</span>";
 }
 
 function getHouse(binId) {
