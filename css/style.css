@@ -1264,6 +1264,18 @@ button.house:focus-visible {
   border-radius: 22px;
 }
 
+/* Benennen: Das Bild ist antippbar (Frage noch einmal hören) */
+#namingImage {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#namingImage img {
+  -webkit-touch-callout: none;
+}
+
 .single-image img {
   max-width: 100%;
   max-height: 100%;

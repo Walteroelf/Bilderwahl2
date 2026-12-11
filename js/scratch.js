@@ -250,6 +250,23 @@ function revealScratchImage() {
   }, 1200);
 }
 
+// Kurzer Tipp auf das Bild (kein Rubbeln): die Frage bzw. das Wort noch einmal.
+// Erst wenn schon gefragt wurde, damit beim Anfangen nichts dazwischenredet.
+let scratchTap = null;
+
+scratchArea.addEventListener("pointerdown", event => {
+  scratchTap = { id: event.pointerId, x: event.clientX, y: event.clientY, time: Date.now() };
+});
+
+scratchArea.addEventListener("pointerup", event => {
+  const tap = scratchTap;
+  if (!tap || tap.id !== event.pointerId) return;
+  scratchTap = null;
+
+  const isTap = Date.now() - tap.time < 350 && Math.hypot(event.clientX - tap.x, event.clientY - tap.y) < 12;
+  if (isTap && (scratchAsked || scratchRevealed)) scratchExercise.repeat();
+});
+
 window.addEventListener("resize", () => {
   if (session.game === scratchExercise && !scratchRevealed) {
     setTimeout(coverScratchArea, 150);

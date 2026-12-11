@@ -64,6 +64,10 @@ const namingExercise = {
 
 namingRecordButton.addEventListener("click", toggleNamingRecording);
 namingRepeatButton.addEventListener("click", () => namingExercise.repeat());
+// Auch ein Tipp auf das Bild wiederholt die Frage (nicht während der Aufnahme)
+namingImage.addEventListener("click", () => {
+  if (!namingRecorder) namingExercise.repeat();
+});
 namingPlayButton.addEventListener("click", () => {
   if (namingRecording) playRecording(namingRecording);
 });
