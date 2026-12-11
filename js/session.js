@@ -50,6 +50,7 @@ function prepareItems(words) {
       noun: word.noun,
       form: word.form,
       third: word.third || null,
+      say: word.say || null,
       audio: word.audio || null,
       url: url
     };

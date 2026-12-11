@@ -224,6 +224,23 @@ function parseWordText(text) {
   };
 }
 
+/*
+  Eigene Aussprache: Steht bei einem Wort etwas in "say" (z. B. "Schohell" für
+  "Joelle"), wird beim Sprechen das Wort dadurch ersetzt. Angezeigt wird immer
+  die richtige Schreibweise.
+*/
+function applyPronunciation(text, words) {
+  return words.reduce((result, word) => {
+    if (!word.say || !word.noun) return result;
+
+    const noun = word.noun.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    // Nur ganze Wörter: "Ben" darf nicht in "Benno" ersetzt werden
+    const pattern = new RegExp("(^|[^\\p{L}])" + noun + "(?![\\p{L}])", "gu");
+
+    return result.replace(pattern, (match, before) => before + word.say);
+  }, text);
+}
+
 function capitalize(text) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }

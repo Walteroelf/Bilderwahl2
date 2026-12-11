@@ -9,6 +9,7 @@ const namingImage = document.getElementById("namingImage");
 const namingRecordButton = document.getElementById("namingRecordButton");
 const namingPlayButton = document.getElementById("namingPlayButton");
 const namingSolutionButton = document.getElementById("namingSolutionButton");
+const namingRepeatButton = document.getElementById("namingRepeatButton");
 const namingRating = document.getElementById("namingRating");
 
 let namingRecorder = null;
@@ -30,7 +31,7 @@ const namingExercise = {
     namingRated = false;
     namingRecording = null;
     namingPlayButton.classList.add("hidden");
-    namingRecordButton.innerHTML = ICON_MIKRO + " Antwort aufnehmen";
+    namingRecordButton.innerHTML = ICON_MIKRO + " Aufnehmen";
     namingRecordButton.classList.remove("recording");
     namingRating.querySelectorAll("button").forEach(button => { button.disabled = false; });
 
@@ -48,6 +49,12 @@ const namingExercise = {
     if (session.current) speak(buildNamingQuestion(session.current));
   },
 
+  // Am Ende der Runde Bild und Knopfreihe ausblenden, sonst verdecken sie das Ergebnis
+  finish() {
+    stopNamingRecording(true);
+    namingGame.classList.add("hidden");
+  },
+
   stop() {
     stopNamingRecording(true);
     namingImage.innerHTML = "";
@@ -56,6 +63,7 @@ const namingExercise = {
 };
 
 namingRecordButton.addEventListener("click", toggleNamingRecording);
+namingRepeatButton.addEventListener("click", () => namingExercise.repeat());
 namingPlayButton.addEventListener("click", () => {
   if (namingRecording) playRecording(namingRecording);
 });
@@ -108,7 +116,7 @@ async function toggleNamingRecording() {
 
   try {
     namingRecorder = await startRecording();
-    namingRecordButton.innerHTML = ICON_STOPP + " Aufnahme beenden";
+    namingRecordButton.innerHTML = ICON_STOPP + " Stopp";
     namingRecordButton.classList.add("recording");
   } catch (error) {
     instruction.textContent = "Das Mikrofon konnte nicht gestartet werden.";

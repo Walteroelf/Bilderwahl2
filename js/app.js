@@ -742,7 +742,8 @@ async function openEditor(set) {
     imageUrl: URL.createObjectURL(word.image),
     audio: word.audio || null,
     credit: word.credit || null,
-    third: word.third || null
+    third: word.third || null,
+    say: word.say || null
   }));
 
   editorTitle.textContent = set ? "Wortfeld bearbeiten" : "Neues Wortfeld";
@@ -906,6 +907,15 @@ function renderWordRows() {
           : "<span class=\"warning\">Bitte Artikel oder „Person“ wählen</span>") +
       "</div>";
 
+    // Eigene Aussprache (bei Tätigkeiten nicht, dort wird die er/sie-Form gesprochen)
+    if (!isVerb(word)) {
+      html += "<div class=\"word-say\">" +
+        "<input type=\"text\" class=\"text-input say-input\" maxlength=\"60\" value=\"" + escapeHtml(word.say || "") + "\"" +
+        " aria-label=\"Aussprache, falls anders als geschrieben\" placeholder=\"Aussprache, falls anders\" autocapitalize=\"off\" autocorrect=\"off\" spellcheck=\"false\" />" +
+        "<button class=\"small secondary\" data-action=\"say\">" + ICON_PLAY + " Probehören</button>" +
+        "</div>";
+    }
+
     if (showRecordings) {
       const recording = activeRecorder && activeRecorder.index === index;
 
@@ -960,6 +970,12 @@ function handleWordRowChange(event) {
 
   const word = editingWords[Number(row.dataset.index)];
 
+  // Ohne Neuaufbau der Liste, sonst ginge der Tipp auf "Probehören" verloren
+  if (event.target.classList.contains("say-input")) {
+    word.say = event.target.value.trim() || null;
+    return;
+  }
+
   if (event.target.classList.contains("form-select")) {
     word.form = event.target.value || null;
     // Namen nicht merken – der Artikel-Speicher gilt für Wörter
@@ -994,6 +1010,11 @@ async function handleWordRowClick(event) {
   const word = editingWords[index];
 
   switch (button.dataset.action) {
+    case "say":
+      word.say = row.querySelector(".say-input").value.trim() || null;
+      if (word.noun) speak(applyPronunciation(word.form ? buildModelSentence(word) : word.noun, [word]));
+      break;
+
     case "remove":
       if (activeRecorder && activeRecorder.index === index) await stopActiveRecording();
       URL.revokeObjectURL(word.imageUrl);
@@ -1101,7 +1122,8 @@ async function exportSet(set, words) {
       image: await blobToDataUrl(word.image),
       audio: word.audio ? await blobToDataUrl(word.audio) : null,
       credit: word.credit || null,
-      third: word.third || null
+      third: word.third || null,
+      say: word.say || null
     })))
   };
 
@@ -1134,6 +1156,7 @@ async function importSetFromFile(event) {
       noun: String(word.noun || ""),
       form: ["der", "die", "das", "pl", "verb", "person"].includes(word.form) ? word.form : null,
       third: word.form === "verb" ? String(word.third || "") : null,
+      say: word.say ? String(word.say).slice(0, 60) : null,
       image: await dataUrlToBlob(word.image),
       audio: word.audio ? await dataUrlToBlob(word.audio) : null,
       credit: word.credit === "ARASAAC" ? "ARASAAC" : null

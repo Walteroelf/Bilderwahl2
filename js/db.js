@@ -105,6 +105,7 @@ async function saveSet(set, words) {
       audio: word.audio || null,
       credit: word.credit || null,
       third: word.third || null,
+      say: word.say || null,
       order: index
     });
   });

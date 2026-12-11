@@ -103,6 +103,9 @@ function createFinisher(onDone) {
 }
 
 function speak(text, onDone) {
+  // Eigene Aussprache der Wörter dieser Übung (dann spricht die Gerätestimme)
+  if (typeof session !== "undefined" && session.items) text = applyPronunciation(text, session.items);
+
   const clips = findVoiceClips(text);
 
   if (clips) {
