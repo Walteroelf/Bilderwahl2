@@ -20,7 +20,7 @@ const SCRATCH_COLOR = getComputedStyle(document.documentElement).getPropertyValu
 
 const scratchGame = document.getElementById("scratchGame");
 const scratchArea = document.getElementById("scratchArea");
-const scratchImage = document.getElementById("scratchImage");
+const scratchPicture = document.getElementById("scratchPicture");
 const scratchCanvas = document.getElementById("scratchCanvas");
 const scratchHand = document.getElementById("scratchHand");
 const scratchContext = scratchCanvas.getContext("2d");
@@ -39,8 +39,11 @@ const scratchExercise = {
   },
 
   start() {
-    scratchImage.removeAttribute("src");
+    scratchPicture.innerHTML = "";
     document.body.classList.add("scratch-mode");
+    // Schon während "Los geht's" zugedeckt, nicht als leere weiße Fläche
+    scratchCanvas.classList.remove("hidden");
+    coverScratchArea();
   },
 
   // Am Ende der Runde das Vollbild schließen, damit die Auswertung sichtbar ist
@@ -60,7 +63,7 @@ const scratchExercise = {
     scratchCanvas.classList.remove("hidden");
     scratchHand.classList.remove("hidden");
     coverScratchArea();
-    scratchImage.src = item.url;
+    showScratchPicture(item);
 
     setTimeout(() => this.repeat(), 400);
   },
@@ -82,9 +85,22 @@ const scratchExercise = {
     document.body.classList.remove("scratch-mode");
     clearTimeout(scratchCheckTimer);
     scratchPointers.clear();
-    scratchImage.removeAttribute("src");
+    scratchPicture.innerHTML = "";
   }
 };
+
+// Für jedes Wort ein neues Bild-Element, wie bei "Benennen"
+function showScratchPicture(item) {
+  const img = document.createElement("img");
+  img.alt = "";
+  img.onerror = () => {
+    if (session.current === item) instruction.textContent = "Das Bild konnte nicht geladen werden.";
+  };
+  img.src = item.url;
+
+  scratchPicture.innerHTML = "";
+  scratchPicture.appendChild(img);
+}
 
 function startScratchGame(set, words) {
   const limit = Math.min(getRoundLength() || SCRATCH_ROUND, SCRATCH_ROUND);
