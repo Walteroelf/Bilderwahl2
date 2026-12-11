@@ -17,7 +17,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 }
 
 function getMediaUrls() {
-  const pictos = WORD_FIELDS.flatMap(field => field.words.map(word => getPictogramUrl(word.picto)));
+  const pictos = WORD_FIELDS.flatMap(field => field.words.map(word => getWordImageUrl(word)));
   const voice = typeof VOICE_CLIPS === "undefined" ? [] : Object.values(VOICE_CLIPS).map(file => VOICE_FOLDER + file + ".m4a");
 
   return [...new Set([...pictos, ...voice])].map(path => new URL(path, location.href).href);

@@ -4,7 +4,7 @@
   sets:  { id, name, createdAt, libraryId }
          libraryId: Kennung des mitgelieferten Wortfelds (sonst fehlt sie = eigenes)
   words: { id, setId, noun, form, image (Blob), audio (Blob | null), credit, order }
-         credit: Herkunft des Bildes, z. B. "ARASAAC" (sonst null = eigenes Bild)
+         credit: Herkunft des Bildes, z. B. "ARASAAC" oder "BildWort" (sonst null = eigenes Bild)
   stats: { wordId, seen, firstTry, history: [true/false …], lastSeen, box, due }
          wordId: Wort-ID ("Bild finden") oder "<übung>:<Wort-ID>" für andere Übungen
          box/due: Lernfach 1–5 und Zeitpunkt der nächsten Wiederholung

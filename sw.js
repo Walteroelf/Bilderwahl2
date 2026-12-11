@@ -4,11 +4,11 @@
   - Die App selbst (HTML, CSS, Skripte, Symbole) wird bei der Installation
     gespeichert. VERSION muss zur ?v=…-Nummer in index.html passen und bei
     jeder neuen Version erhöht werden – dann lädt der Browser die neue Fassung.
-  - Bilder (pictos/) und Sprachdateien (audio/) werden beim ersten Abruf
+  - Bilder (pictos/, bildwort/) und Sprachdateien (audio/) werden beim ersten Abruf
     gespeichert, oder alle auf einmal über "Für Offline-Nutzung laden".
 */
 
-const VERSION = "26";
+const VERSION = "27";
 const APP_CACHE = "bilderwahl-app-" + VERSION;
 const MEDIA_CACHE = "bilderwahl-medien";
 
@@ -64,7 +64,7 @@ self.addEventListener("activate", event => {
 });
 
 function isMedia(url) {
-  return url.pathname.includes("/pictos/") || url.pathname.includes("/audio/");
+  return url.pathname.includes("/pictos/") || url.pathname.includes("/bildwort/") || url.pathname.includes("/audio/");
 }
 
 self.addEventListener("fetch", event => {

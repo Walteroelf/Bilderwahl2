@@ -1,5 +1,6 @@
 /*
   Mitgelieferte Wortfelder mit Piktogrammen von ARASAAC.
+  Tätigkeiten (zum Ausprobieren): Symbole von BildWort, Dateien in bildwort/.
   Die Bilder liegen in pictos/<Nummer>.png (Nummer = ARASAAC-Piktogramm-Nummer).
   Tätigkeiten haben form "verb" und zusätzlich "third" (er/sie/es-Form: "schläft").
 */
@@ -9,8 +10,19 @@ const ARASAAC_CREDIT_HTML =
   "Lizenz: <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de\" target=\"_blank\" rel=\"noopener\">CC BY-NC-SA 4.0</a>. " +
   "Eigentum: Regierung von Aragón (Spanien).";
 
+const BILDWORT_CREDIT_HTML =
+  "Tätigkeiten: Symbole von <a href=\"https://symbole.urff.app\" target=\"_blank\" rel=\"noopener\">symbole.urff.app</a>, " +
+  "Lizenz: <a href=\"https://creativecommons.org/licenses/by/4.0/deed.de\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>.";
+
+// Herkunftsangaben der mitgelieferten Bilder
+const LIBRARY_CREDITS = ["ARASAAC", "BildWort"];
+
 function getPictogramUrl(id) {
   return "pictos/" + id + ".png";
+}
+
+function getWordImageUrl(word) {
+  return word.bildwort ? "bildwort/" + word.bildwort + ".png" : getPictogramUrl(word.picto);
 }
 
 const WORD_FIELDS = [
@@ -360,18 +372,18 @@ const WORD_FIELDS = [
     id: "taetigkeiten",
     name: "Tätigkeiten",
     words: [
-      { noun: "schlafen", form: "verb", third: "schläft", picto: 2369 },
-      { noun: "essen", form: "verb", third: "isst", picto: 2349 },
-      { noun: "trinken", form: "verb", third: "trinkt", picto: 2276 },
-      { noun: "malen", form: "verb", third: "malt", picto: 5574 },
-      { noun: "lesen", form: "verb", third: "liest", picto: 28643 },
-      { noun: "laufen", form: "verb", third: "läuft", picto: 2719 },
-      { noun: "schwimmen", form: "verb", third: "schwimmt", picto: 24903 },
-      { noun: "singen", form: "verb", third: "singt", picto: 28657 },
-      { noun: "tanzen", form: "verb", third: "tanzt", picto: 2652 },
-      { noun: "weinen", form: "verb", third: "weint", picto: 28645 },
-      { noun: "klettern", form: "verb", third: "klettert", picto: 8236 },
-      { noun: "kochen", form: "verb", third: "kocht", picto: 2342 }
+      { noun: "schlafen", form: "verb", third: "schläft", bildwort: "schlafen" },
+      { noun: "essen", form: "verb", third: "isst", bildwort: "essen" },
+      { noun: "trinken", form: "verb", third: "trinkt", bildwort: "trinken" },
+      { noun: "malen", form: "verb", third: "malt", bildwort: "malen" },
+      { noun: "lesen", form: "verb", third: "liest", bildwort: "lesen" },
+      { noun: "laufen", form: "verb", third: "läuft", bildwort: "laufen" },
+      { noun: "schwimmen", form: "verb", third: "schwimmt", bildwort: "schwimmen" },
+      { noun: "singen", form: "verb", third: "singt", bildwort: "singen" },
+      { noun: "tanzen", form: "verb", third: "tanzt", bildwort: "tanzen" },
+      { noun: "weinen", form: "verb", third: "weint", bildwort: "weinen" },
+      { noun: "klettern", form: "verb", third: "klettert", bildwort: "klettern" },
+      { noun: "kochen", form: "verb", third: "kocht", bildwort: "kochen" }
     ]
   }
 ];
