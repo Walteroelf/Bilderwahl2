@@ -19,8 +19,8 @@ length_scale = float(sys.argv[3]) if len(sys.argv) > 3 else 1.2
 espeak_dir = os.environ.get("ESPEAK_DATA_DIR")
 
 src = open(os.path.join(app, "js/wordfields.js"), encoding="utf8").read()
-words = re.findall(r'\{ noun: "([^"]+)", form: "(der|die|das|pl)", picto: \d+ \}', src)
-verbs = re.findall(r'\{ noun: "([^"]+)", form: "verb", third: "([^"]+)", picto: \d+ \}', src)
+words = re.findall(r'\{ noun: "([^"]+)", form: "(der|die|das|pl)", bildwort: "[^"]+" \}', src)
+verbs = re.findall(r'\{ noun: "([^"]+)", form: "verb", third: "([^"]+)", bildwort: "[^"]+" \}', src)
 
 # Korrigierte Aussprache einzelner Wörter (Lautschrift), siehe scripts/aussprache.json
 pronunciations = {

@@ -1,28 +1,34 @@
 /*
-  Mitgelieferte Wortfelder mit Piktogrammen von ARASAAC.
-  Tätigkeiten (zum Ausprobieren): Symbole von BildWort, Dateien in bildwort/.
-  Die Bilder liegen in pictos/<Nummer>.png (Nummer = ARASAAC-Piktogramm-Nummer).
+  Mitgelieferte Wortfelder mit Symbolen von BildWort (symbole.urff.app, CC BY 4.0).
+  Die Bilder liegen in bildwort/<Name>.png.
+  Eigene Änderungen an den Symbolen (siehe LICENSE.md): Schuhe, Socken und
+  Handschuhe zu Paaren zusammengesetzt; Tomate, Karotte, Erdbeere, Kartoffel,
+  Banane und Tablette als Einzelstück freigestellt.
   Tätigkeiten haben form "verb" und zusätzlich "third" (er/sie/es-Form: "schläft").
 */
 
+const BILDWORT_LINKS =
+  "<a href=\"https://symbole.urff.app\" target=\"_blank\" rel=\"noopener\">symbole.urff.app</a> · " +
+  "<a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>";
+
+const BILDWORT_CREDIT_HTML =
+  "Symbole: " + BILDWORT_LINKS + ". Einige wurden bearbeitet (zu Paaren zusammengesetzt oder einzeln freigestellt).";
+
+// Nur noch für Bilder, die aus älteren Versionen auf einem Gerät liegen
 const ARASAAC_CREDIT_HTML =
   "Piktogramme: Sergio Palao. Herkunft: <a href=\"https://arasaac.org\" target=\"_blank\" rel=\"noopener\">ARASAAC</a>. " +
   "Lizenz: <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de\" target=\"_blank\" rel=\"noopener\">CC BY-NC-SA 4.0</a>. " +
   "Eigentum: Regierung von Aragón (Spanien).";
 
-const BILDWORT_CREDIT_HTML =
-  "Tätigkeiten: Symbole von <a href=\"https://symbole.urff.app\" target=\"_blank\" rel=\"noopener\">symbole.urff.app</a>, " +
-  "Lizenz: <a href=\"https://creativecommons.org/licenses/by/4.0/deed.de\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>.";
-
 // Herkunftsangaben der mitgelieferten Bilder
 const LIBRARY_CREDITS = ["ARASAAC", "BildWort"];
 
-function getPictogramUrl(id) {
-  return "pictos/" + id + ".png";
+function getSymbolUrl(name) {
+  return "bildwort/" + name + ".png";
 }
 
 function getWordImageUrl(word) {
-  return word.bildwort ? "bildwort/" + word.bildwort + ".png" : getPictogramUrl(word.picto);
+  return getSymbolUrl(word.bildwort);
 }
 
 const WORD_FIELDS = [
@@ -30,342 +36,342 @@ const WORD_FIELDS = [
     id: "kleidung",
     name: "Kleidung",
     words: [
-      { noun: "Schal", form: "der", picto: 2290 },
-      { noun: "Mütze", form: "die", picto: 2412 },
-      { noun: "Jacke", form: "die", picto: 2319 },
-      { noun: "Hose", form: "die", picto: 2565 },
-      { noun: "T-Shirt", form: "das", picto: 2309 },
-      { noun: "Pullover", form: "der", picto: 2436 },
-      { noun: "Kleid", form: "das", picto: 2613 },
-      { noun: "Rock", form: "der", picto: 2391 },
-      { noun: "Schuhe", form: "pl", picto: 2622 },
-      { noun: "Socken", form: "pl", picto: 2298 },
-      { noun: "Handschuhe", form: "pl", picto: 2415 },
-      { noun: "Stiefel", form: "pl", picto: 2667 }
+      { noun: "Schal", form: "der", bildwort: "schal" },
+      { noun: "Mütze", form: "die", bildwort: "muetze" },
+      { noun: "Jacke", form: "die", bildwort: "jacke" },
+      { noun: "Hose", form: "die", bildwort: "hose" },
+      { noun: "T-Shirt", form: "das", bildwort: "t-shirt" },
+      { noun: "Pullover", form: "der", bildwort: "pullover" },
+      { noun: "Kleid", form: "das", bildwort: "kleid" },
+      { noun: "Rock", form: "der", bildwort: "rock" },
+      { noun: "Schuhe", form: "pl", bildwort: "schuhe" },
+      { noun: "Socken", form: "pl", bildwort: "socken" },
+      { noun: "Handschuhe", form: "pl", bildwort: "handschuhe" },
+      { noun: "Stiefel", form: "pl", bildwort: "stiefel" }
     ]
   },
   {
     id: "koerper",
     name: "Körper",
     words: [
-      { noun: "Kopf", form: "der", picto: 2673 },
-      { noun: "Hand", form: "die", picto: 2928 },
-      { noun: "Fuß", form: "der", picto: 2841 },
-      { noun: "Auge", form: "das", picto: 6573 },
-      { noun: "Ohr", form: "das", picto: 2871 },
-      { noun: "Nase", form: "die", picto: 2887 },
-      { noun: "Mund", form: "der", picto: 2663 },
-      { noun: "Bauch", form: "der", picto: 2786 },
-      { noun: "Arm", form: "der", picto: 2669 },
-      { noun: "Bein", form: "das", picto: 8666 },
-      { noun: "Haare", form: "pl", picto: 2851 },
-      { noun: "Zahn", form: "der", picto: 10267 }
+      { noun: "Kopf", form: "der", bildwort: "kopf" },
+      { noun: "Hand", form: "die", bildwort: "hand" },
+      { noun: "Fuß", form: "der", bildwort: "fuss" },
+      { noun: "Auge", form: "das", bildwort: "auge" },
+      { noun: "Ohr", form: "das", bildwort: "ohr" },
+      { noun: "Nase", form: "die", bildwort: "nase" },
+      { noun: "Mund", form: "der", bildwort: "mund" },
+      { noun: "Bauch", form: "der", bildwort: "bauch" },
+      { noun: "Arm", form: "der", bildwort: "arm" },
+      { noun: "Bein", form: "das", bildwort: "bein" },
+      { noun: "Haare", form: "pl", bildwort: "haare" },
+      { noun: "Zahn", form: "der", bildwort: "zahn" }
     ]
   },
   {
     id: "essen",
     name: "Essen und Trinken",
     words: [
-      { noun: "Brot", form: "das", picto: 2494 },
-      { noun: "Milch", form: "die", picto: 2445 },
-      { noun: "Wasser", form: "das", picto: 2248 },
-      { noun: "Käse", form: "der", picto: 2541 },
-      { noun: "Ei", form: "das", picto: 2427 },
-      { noun: "Nudeln", form: "pl", picto: 8652 },
-      { noun: "Reis", form: "der", picto: 39387 },
-      { noun: "Suppe", form: "die", picto: 2573 },
-      { noun: "Wurst", form: "die", picto: 3280 },
-      { noun: "Joghurt", form: "der", picto: 2618 },
-      { noun: "Saft", form: "der", picto: 11461 },
-      { noun: "Pizza", form: "die", picto: 2527 }
+      { noun: "Brot", form: "das", bildwort: "brot" },
+      { noun: "Milch", form: "die", bildwort: "milch" },
+      { noun: "Wasser", form: "das", bildwort: "wasser" },
+      { noun: "Käse", form: "der", bildwort: "kaese" },
+      { noun: "Ei", form: "das", bildwort: "ei" },
+      { noun: "Nudeln", form: "pl", bildwort: "nudeln" },
+      { noun: "Reis", form: "der", bildwort: "reis" },
+      { noun: "Suppe", form: "die", bildwort: "suppe" },
+      { noun: "Wurst", form: "die", bildwort: "wurst" },
+      { noun: "Joghurt", form: "der", bildwort: "joghurt" },
+      { noun: "Saft", form: "der", bildwort: "saft" },
+      { noun: "Pizza", form: "die", bildwort: "pizza" }
     ]
   },
   {
     id: "obst-gemuese",
     name: "Obst und Gemüse",
     words: [
-      { noun: "Apfel", form: "der", picto: 2462 },
-      { noun: "Banane", form: "die", picto: 2530 },
-      { noun: "Birne", form: "die", picto: 2561 },
-      { noun: "Erdbeere", form: "die", picto: 2400 },
-      { noun: "Orange", form: "die", picto: 2483 },
-      { noun: "Trauben", form: "pl", picto: 3247 },
-      { noun: "Tomate", form: "die", picto: 2594 },
-      { noun: "Gurke", form: "die", picto: 2847 },
-      { noun: "Karotte", form: "die", picto: 2619 },
-      { noun: "Kartoffel", form: "die", picto: 2503 },
-      { noun: "Paprika", form: "die", picto: 2839 },
-      { noun: "Zitrone", form: "die", picto: 3022 }
+      { noun: "Apfel", form: "der", bildwort: "apfel" },
+      { noun: "Banane", form: "die", bildwort: "banane" },
+      { noun: "Birne", form: "die", bildwort: "birne" },
+      { noun: "Erdbeere", form: "die", bildwort: "erdbeere" },
+      { noun: "Orange", form: "die", bildwort: "orange" },
+      { noun: "Trauben", form: "pl", bildwort: "trauben" },
+      { noun: "Tomate", form: "die", bildwort: "tomate" },
+      { noun: "Gurke", form: "die", bildwort: "gurke" },
+      { noun: "Karotte", form: "die", bildwort: "karotte" },
+      { noun: "Kartoffel", form: "die", bildwort: "kartoffel" },
+      { noun: "Paprika", form: "die", bildwort: "paprika" },
+      { noun: "Zitrone", form: "die", bildwort: "zitrone" }
     ]
   },
   {
     id: "schule",
     name: "Schule",
     words: [
-      { noun: "Stift", form: "der", picto: 2440 },
-      { noun: "Buch", form: "das", picto: 2450 },
-      { noun: "Schere", form: "die", picto: 2591 },
-      { noun: "Kleber", form: "der", picto: 2510 },
-      { noun: "Heft", form: "das", picto: 2359 },
-      { noun: "Radiergummi", form: "der", picto: 2409 },
-      { noun: "Lineal", form: "das", picto: 2815 },
-      { noun: "Tafel", form: "die", picto: 2526 },
-      { noun: "Tisch", form: "der", picto: 3129 },
-      { noun: "Stuhl", form: "der", picto: 3155 },
-      { noun: "Rucksack", form: "der", picto: 2475 },
-      { noun: "Spitzer", form: "der", picto: 2553 }
+      { noun: "Stift", form: "der", bildwort: "stift" },
+      { noun: "Buch", form: "das", bildwort: "buch" },
+      { noun: "Schere", form: "die", bildwort: "schere" },
+      { noun: "Kleber", form: "der", bildwort: "kleber" },
+      { noun: "Heft", form: "das", bildwort: "heft" },
+      { noun: "Radiergummi", form: "der", bildwort: "radiergummi" },
+      { noun: "Lineal", form: "das", bildwort: "lineal" },
+      { noun: "Tafel", form: "die", bildwort: "tafel" },
+      { noun: "Tisch", form: "der", bildwort: "tisch" },
+      { noun: "Stuhl", form: "der", bildwort: "stuhl" },
+      { noun: "Rucksack", form: "der", bildwort: "rucksack" },
+      { noun: "Spitzer", form: "der", bildwort: "spitzer" }
     ]
   },
   {
     id: "tiere",
     name: "Tiere",
     words: [
-      { noun: "Hund", form: "der", picto: 2517 },
-      { noun: "Katze", form: "die", picto: 2406 },
-      { noun: "Maus", form: "die", picto: 2546 },
-      { noun: "Pferd", form: "das", picto: 2294 },
-      { noun: "Kuh", form: "die", picto: 2609 },
-      { noun: "Schwein", form: "das", picto: 2327 },
-      { noun: "Schaf", form: "das", picto: 2489 },
-      { noun: "Vogel", form: "der", picto: 2490 },
-      { noun: "Fisch", form: "der", picto: 2520 },
-      { noun: "Ente", form: "die", picto: 2563 },
-      { noun: "Huhn", form: "das", picto: 2403 },
-      { noun: "Hase", form: "der", picto: 2351 }
+      { noun: "Hund", form: "der", bildwort: "hund" },
+      { noun: "Katze", form: "die", bildwort: "katze" },
+      { noun: "Maus", form: "die", bildwort: "maus" },
+      { noun: "Pferd", form: "das", bildwort: "pferd" },
+      { noun: "Kuh", form: "die", bildwort: "kuh" },
+      { noun: "Schwein", form: "das", bildwort: "schwein" },
+      { noun: "Schaf", form: "das", bildwort: "schaf" },
+      { noun: "Vogel", form: "der", bildwort: "vogel" },
+      { noun: "Fisch", form: "der", bildwort: "fisch" },
+      { noun: "Ente", form: "die", bildwort: "ente" },
+      { noun: "Huhn", form: "das", bildwort: "huhn" },
+      { noun: "Hase", form: "der", bildwort: "hase" }
     ]
   },
   {
     id: "bad-zuhause",
     name: "Bad und Zuhause",
     words: [
-      { noun: "Zahnbürste", form: "die", picto: 2694 },
-      { noun: "Seife", form: "die", picto: 2964 },
-      { noun: "Handtuch", form: "das", picto: 2593 },
-      { noun: "Toilette", form: "die", picto: 2430 },
-      { noun: "Dusche", form: "die", picto: 2370 },
-      { noun: "Badewanne", form: "die", picto: 2272 },
-      { noun: "Bett", form: "das", picto: 2304 },
-      { noun: "Tür", form: "die", picto: 3244 },
-      { noun: "Fenster", form: "das", picto: 2611 },
-      { noun: "Lampe", form: "die", picto: 4936 },
-      { noun: "Kamm", form: "der", picto: 2852 },
-      { noun: "Sofa", form: "das", picto: 2571 }
+      { noun: "Zahnbürste", form: "die", bildwort: "zahnbuerste" },
+      { noun: "Seife", form: "die", bildwort: "seife" },
+      { noun: "Handtuch", form: "das", bildwort: "handtuch" },
+      { noun: "Toilette", form: "die", bildwort: "toilette" },
+      { noun: "Dusche", form: "die", bildwort: "dusche" },
+      { noun: "Badewanne", form: "die", bildwort: "badewanne" },
+      { noun: "Bett", form: "das", bildwort: "bett" },
+      { noun: "Tür", form: "die", bildwort: "tuer" },
+      { noun: "Fenster", form: "das", bildwort: "fenster" },
+      { noun: "Lampe", form: "die", bildwort: "lampe" },
+      { noun: "Kamm", form: "der", bildwort: "kamm" },
+      { noun: "Sofa", form: "das", bildwort: "sofa" }
     ]
   },
   {
     id: "kueche",
     name: "Küche",
     words: [
-      { noun: "Teller", form: "der", picto: 2532 },
-      { noun: "Tasse", form: "die", picto: 2582 },
-      { noun: "Löffel", form: "der", picto: 2362 },
-      { noun: "Gabel", form: "die", picto: 2588 },
-      { noun: "Messer", form: "das", picto: 3237 },
-      { noun: "Glas", form: "das", picto: 2610 },
-      { noun: "Flasche", form: "die", picto: 2288 },
-      { noun: "Topf", form: "der", picto: 9086 },
-      { noun: "Pfanne", form: "die", picto: 2558 },
-      { noun: "Kühlschrank", form: "der", picto: 3272 },
-      { noun: "Herd", form: "der", picto: 2341 },
-      { noun: "Schüssel", form: "die", picto: 3257 }
+      { noun: "Teller", form: "der", bildwort: "teller" },
+      { noun: "Tasse", form: "die", bildwort: "tasse" },
+      { noun: "Löffel", form: "der", bildwort: "loeffel" },
+      { noun: "Gabel", form: "die", bildwort: "gabel" },
+      { noun: "Messer", form: "das", bildwort: "messer" },
+      { noun: "Glas", form: "das", bildwort: "glas" },
+      { noun: "Flasche", form: "die", bildwort: "flasche" },
+      { noun: "Topf", form: "der", bildwort: "topf" },
+      { noun: "Pfanne", form: "die", bildwort: "pfanne" },
+      { noun: "Kühlschrank", form: "der", bildwort: "kuehlschrank" },
+      { noun: "Herd", form: "der", bildwort: "herd" },
+      { noun: "Schüssel", form: "die", bildwort: "schuessel" }
     ]
   },
   {
     id: "spielzeug",
     name: "Spielzeug",
     words: [
-      { noun: "Ball", form: "der", picto: 2269 },
-      { noun: "Puppe", form: "die", picto: 2482 },
-      { noun: "Teddy", form: "der", picto: 4945 },
-      { noun: "Bausteine", form: "pl", picto: 4930 },
-      { noun: "Puzzle", form: "das", picto: 2540 },
-      { noun: "Roller", form: "der", picto: 2508 },
-      { noun: "Rutsche", form: "die", picto: 4759 },
-      { noun: "Schaukel", form: "die", picto: 4608 },
-      { noun: "Fahrrad", form: "das", picto: 2277 },
-      { noun: "Kreisel", form: "der", picto: 8663 },
-      { noun: "Trommel", form: "die", picto: 2578 },
-      { noun: "Spielzeugauto", form: "das", picto: 2340 }
+      { noun: "Ball", form: "der", bildwort: "ball" },
+      { noun: "Puppe", form: "die", bildwort: "puppe" },
+      { noun: "Teddy", form: "der", bildwort: "teddy" },
+      { noun: "Bausteine", form: "pl", bildwort: "bausteine" },
+      { noun: "Puzzle", form: "das", bildwort: "puzzle" },
+      { noun: "Roller", form: "der", bildwort: "roller" },
+      { noun: "Rutsche", form: "die", bildwort: "rutsche" },
+      { noun: "Schaukel", form: "die", bildwort: "schaukel" },
+      { noun: "Fahrrad", form: "das", bildwort: "fahrrad" },
+      { noun: "Kreisel", form: "der", bildwort: "kreisel" },
+      { noun: "Trommel", form: "die", bildwort: "trommel" },
+      { noun: "Spielzeugauto", form: "das", bildwort: "spielzeugauto" }
     ]
   },
   {
     id: "fahrzeuge",
     name: "Fahrzeuge",
     words: [
-      { noun: "Auto", form: "das", picto: 2339 },
-      { noun: "Bus", form: "der", picto: 2263 },
-      { noun: "Zug", form: "der", picto: 2603 },
-      { noun: "Flugzeug", form: "das", picto: 2264 },
-      { noun: "Schiff", form: "das", picto: 6932 },
-      { noun: "Traktor", form: "der", picto: 2600 },
-      { noun: "Lastwagen", form: "der", picto: 2306 },
-      { noun: "Motorrad", form: "das", picto: 2480 },
-      { noun: "Hubschrauber", form: "der", picto: 2421 },
-      { noun: "Feuerwehrauto", form: "das", picto: 4925 },
-      { noun: "Polizeiauto", form: "das", picto: 3426 },
-      { noun: "Krankenwagen", form: "der", picto: 2251 }
+      { noun: "Auto", form: "das", bildwort: "auto" },
+      { noun: "Bus", form: "der", bildwort: "bus" },
+      { noun: "Zug", form: "der", bildwort: "zug" },
+      { noun: "Flugzeug", form: "das", bildwort: "flugzeug" },
+      { noun: "Schiff", form: "das", bildwort: "schiff" },
+      { noun: "Traktor", form: "der", bildwort: "traktor" },
+      { noun: "Lastwagen", form: "der", bildwort: "lastwagen" },
+      { noun: "Motorrad", form: "das", bildwort: "motorrad" },
+      { noun: "Hubschrauber", form: "der", bildwort: "hubschrauber" },
+      { noun: "Feuerwehrauto", form: "das", bildwort: "feuerwehrauto" },
+      { noun: "Polizeiauto", form: "das", bildwort: "polizeiauto" },
+      { noun: "Krankenwagen", form: "der", bildwort: "krankenwagen" }
     ]
   },
   {
     id: "personen",
     name: "Personen",
     words: [
-      { noun: "Mama", form: "die", picto: 2458 },
-      { noun: "Papa", form: "der", picto: 2497 },
-      { noun: "Baby", form: "das", picto: 2275 },
-      { noun: "Oma", form: "die", picto: 2243 },
-      { noun: "Opa", form: "der", picto: 2244 },
-      { noun: "Junge", form: "der", picto: 2485 },
-      { noun: "Mädchen", form: "das", picto: 2484 },
-      { noun: "Polizist", form: "der", picto: 38233 },
-      { noun: "Feuerwehrmann", form: "der", picto: 2664 },
-      { noun: "Lehrerin", form: "die", picto: 2456 },
-      { noun: "Arzt", form: "der", picto: 2467 },
-      { noun: "Koch", form: "der", picto: 6985 }
+      { noun: "Mama", form: "die", bildwort: "mama" },
+      { noun: "Papa", form: "der", bildwort: "papa" },
+      { noun: "Baby", form: "das", bildwort: "baby" },
+      { noun: "Oma", form: "die", bildwort: "oma" },
+      { noun: "Opa", form: "der", bildwort: "opa" },
+      { noun: "Junge", form: "der", bildwort: "junge" },
+      { noun: "Mädchen", form: "das", bildwort: "maedchen" },
+      { noun: "Polizist", form: "der", bildwort: "polizist" },
+      { noun: "Feuerwehrmann", form: "der", bildwort: "feuerwehrmann" },
+      { noun: "Lehrerin", form: "die", bildwort: "lehrerin" },
+      { noun: "Arzt", form: "der", bildwort: "arzt" },
+      { noun: "Koch", form: "der", bildwort: "koch" }
     ]
   },
   {
     id: "zootiere",
     name: "Zootiere",
     words: [
-      { noun: "Löwe", form: "der", picto: 2449 },
-      { noun: "Elefant", form: "der", picto: 2372 },
-      { noun: "Giraffe", form: "die", picto: 2437 },
-      { noun: "Affe", form: "der", picto: 2477 },
-      { noun: "Zebra", form: "das", picto: 2324 },
-      { noun: "Tiger", form: "der", picto: 2590 },
-      { noun: "Bär", form: "der", picto: 2488 },
-      { noun: "Krokodil", form: "das", picto: 2343 },
-      { noun: "Schlange", form: "die", picto: 2568 },
-      { noun: "Pinguin", form: "der", picto: 3243 },
-      { noun: "Nilpferd", form: "das", picto: 2424 },
-      { noun: "Kamel", form: "das", picto: 8522 }
+      { noun: "Löwe", form: "der", bildwort: "loewe" },
+      { noun: "Elefant", form: "der", bildwort: "elefant" },
+      { noun: "Giraffe", form: "die", bildwort: "giraffe" },
+      { noun: "Affe", form: "der", bildwort: "affe" },
+      { noun: "Zebra", form: "das", bildwort: "zebra" },
+      { noun: "Tiger", form: "der", bildwort: "tiger" },
+      { noun: "Bär", form: "der", bildwort: "baer" },
+      { noun: "Krokodil", form: "das", bildwort: "krokodil" },
+      { noun: "Schlange", form: "die", bildwort: "schlange" },
+      { noun: "Pinguin", form: "der", bildwort: "pinguin" },
+      { noun: "Nilpferd", form: "das", bildwort: "nilpferd" },
+      { noun: "Kamel", form: "das", bildwort: "kamel" }
     ]
   },
   {
     id: "kleine-tiere",
     name: "Kleine Tiere",
     words: [
-      { noun: "Biene", form: "die", picto: 2239 },
-      { noun: "Spinne", form: "die", picto: 2254 },
-      { noun: "Schmetterling", form: "der", picto: 2465 },
-      { noun: "Ameise", form: "die", picto: 2425 },
-      { noun: "Marienkäfer", form: "der", picto: 2924 },
-      { noun: "Schnecke", form: "die", picto: 2685 },
-      { noun: "Wurm", form: "der", picto: 3344 },
-      { noun: "Fliege", form: "die", picto: 2478 },
-      { noun: "Raupe", form: "die", picto: 16727 },
-      { noun: "Igel", form: "der", picto: 26829 },
-      { noun: "Frosch", form: "der", picto: 2543 },
-      { noun: "Libelle", form: "die", picto: 9066 }
+      { noun: "Biene", form: "die", bildwort: "biene" },
+      { noun: "Spinne", form: "die", bildwort: "spinne" },
+      { noun: "Schmetterling", form: "der", bildwort: "schmetterling" },
+      { noun: "Ameise", form: "die", bildwort: "ameise" },
+      { noun: "Marienkäfer", form: "der", bildwort: "marienkaefer" },
+      { noun: "Schnecke", form: "die", bildwort: "schnecke" },
+      { noun: "Wurm", form: "der", bildwort: "wurm" },
+      { noun: "Fliege", form: "die", bildwort: "fliege" },
+      { noun: "Raupe", form: "die", bildwort: "raupe" },
+      { noun: "Igel", form: "der", bildwort: "igel" },
+      { noun: "Frosch", form: "der", bildwort: "frosch" },
+      { noun: "Libelle", form: "die", bildwort: "libelle" }
     ]
   },
   {
     id: "natur-wetter",
     name: "Natur und Wetter",
     words: [
-      { noun: "Sonne", form: "die", picto: 2798 },
-      { noun: "Mond", form: "der", picto: 2933 },
-      { noun: "Stern", form: "der", picto: 2752 },
-      { noun: "Wolke", form: "die", picto: 2883 },
-      { noun: "Regen", form: "der", picto: 3123 },
-      { noun: "Schnee", form: "der", picto: 3135 },
-      { noun: "Regenbogen", form: "der", picto: 2986 },
-      { noun: "Blitz", form: "der", picto: 2819 },
-      { noun: "Baum", form: "der", picto: 2256 },
-      { noun: "Blume", form: "die", picto: 3102 },
-      { noun: "Blatt", form: "das", picto: 3114 },
-      { noun: "Berg", form: "der", picto: 2909 }
+      { noun: "Sonne", form: "die", bildwort: "sonne" },
+      { noun: "Mond", form: "der", bildwort: "mond" },
+      { noun: "Stern", form: "der", bildwort: "stern" },
+      { noun: "Wolke", form: "die", bildwort: "wolke" },
+      { noun: "Regen", form: "der", bildwort: "regen" },
+      { noun: "Schnee", form: "der", bildwort: "schnee" },
+      { noun: "Regenbogen", form: "der", bildwort: "regenbogen" },
+      { noun: "Blitz", form: "der", bildwort: "blitz" },
+      { noun: "Baum", form: "der", bildwort: "baum" },
+      { noun: "Blume", form: "die", bildwort: "blume" },
+      { noun: "Blatt", form: "das", bildwort: "blatt" },
+      { noun: "Berg", form: "der", bildwort: "berg" }
     ]
   },
   {
     id: "musik",
     name: "Musikinstrumente",
     words: [
-      { noun: "Gitarre", form: "die", picto: 2417 },
-      { noun: "Trommel", form: "die", picto: 2578 },
-      { noun: "Flöte", form: "die", picto: 2396 },
-      { noun: "Klavier", form: "das", picto: 2521 },
-      { noun: "Geige", form: "die", picto: 2615 },
-      { noun: "Trompete", form: "die", picto: 2607 },
-      { noun: "Xylophon", form: "das", picto: 38096 },
-      { noun: "Rassel", form: "die", picto: 7254 },
-      { noun: "Tamburin", form: "das", picto: 2495 },
-      { noun: "Mundharmonika", form: "die", picto: 5909 },
-      { noun: "Glocke", form: "die", picto: 5938 },
-      { noun: "Mikrofon", form: "das", picto: 2912 }
+      { noun: "Gitarre", form: "die", bildwort: "gitarre" },
+      { noun: "Trommel", form: "die", bildwort: "trommel" },
+      { noun: "Flöte", form: "die", bildwort: "floete" },
+      { noun: "Klavier", form: "das", bildwort: "klavier" },
+      { noun: "Geige", form: "die", bildwort: "geige" },
+      { noun: "Trompete", form: "die", bildwort: "trompete" },
+      { noun: "Xylophon", form: "das", bildwort: "xylophon" },
+      { noun: "Rassel", form: "die", bildwort: "rassel" },
+      { noun: "Tamburin", form: "das", bildwort: "tamburin" },
+      { noun: "Mundharmonika", form: "die", bildwort: "mundharmonika" },
+      { noun: "Glocke", form: "die", bildwort: "glocke" },
+      { noun: "Mikrofon", form: "das", bildwort: "mikrofon" }
     ]
   },
   {
     id: "fruehstueck",
     name: "Frühstück",
     words: [
-      { noun: "Brötchen", form: "das", picto: 36501 },
-      { noun: "Butter", form: "die", picto: 2461 },
-      { noun: "Marmelade", form: "die", picto: 2470 },
-      { noun: "Honig", form: "der", picto: 2911 },
-      { noun: "Orangensaft", form: "der", picto: 2624 },
-      { noun: "Kakao", form: "der", picto: 6448 },
-      { noun: "Tee", form: "der", picto: 2429 },
-      { noun: "Ei", form: "das", picto: 2427 },
-      { noun: "Toast", form: "der", picto: 2787 },
-      { noun: "Croissant", form: "das", picto: 2358 },
-      { noun: "Waffel", form: "die", picto: 34227 },
-      { noun: "Pfannkuchen", form: "der", picto: 37849 }
+      { noun: "Brötchen", form: "das", bildwort: "broetchen" },
+      { noun: "Butter", form: "die", bildwort: "butter" },
+      { noun: "Marmelade", form: "die", bildwort: "marmelade" },
+      { noun: "Honig", form: "der", bildwort: "honig" },
+      { noun: "Orangensaft", form: "der", bildwort: "orangensaft" },
+      { noun: "Kakao", form: "der", bildwort: "kakao" },
+      { noun: "Tee", form: "der", bildwort: "tee" },
+      { noun: "Ei", form: "das", bildwort: "ei" },
+      { noun: "Toast", form: "der", bildwort: "toast" },
+      { noun: "Croissant", form: "das", bildwort: "croissant" },
+      { noun: "Waffel", form: "die", bildwort: "waffel" },
+      { noun: "Pfannkuchen", form: "der", bildwort: "pfannkuchen" }
     ]
   },
   {
     id: "feste",
     name: "Feste im Jahr",
     words: [
-      { noun: "Weihnachtsbaum", form: "der", picto: 3058 },
-      { noun: "Geschenk", form: "das", picto: 3149 },
-      { noun: "Kerze", form: "die", picto: 6242 },
-      { noun: "Weihnachtsmann", form: "der", picto: 3139 },
-      { noun: "Schneemann", form: "der", picto: 3131 },
-      { noun: "Osterhase", form: "der", picto: 39162 },
-      { noun: "Osterei", form: "das", picto: 11304 },
-      { noun: "Kürbis", form: "der", picto: 2679 },
-      { noun: "Torte", form: "die", picto: 25488 },
-      { noun: "Luftballon", form: "der", picto: 2408 },
-      { noun: "Maske", form: "die", picto: 5904 },
-      { noun: "Feuerwerk", form: "das", picto: 5474 }
+      { noun: "Weihnachtsbaum", form: "der", bildwort: "weihnachtsbaum" },
+      { noun: "Geschenk", form: "das", bildwort: "geschenk" },
+      { noun: "Kerze", form: "die", bildwort: "kerze" },
+      { noun: "Weihnachtsmann", form: "der", bildwort: "weihnachtsmann" },
+      { noun: "Schneemann", form: "der", bildwort: "schneemann" },
+      { noun: "Osterhase", form: "der", bildwort: "osterhase" },
+      { noun: "Osterei", form: "das", bildwort: "osterei" },
+      { noun: "Kürbis", form: "der", bildwort: "kuerbis" },
+      { noun: "Torte", form: "die", bildwort: "torte" },
+      { noun: "Luftballon", form: "der", bildwort: "luftballon" },
+      { noun: "Maske", form: "die", bildwort: "maske" },
+      { noun: "Feuerwerk", form: "das", bildwort: "feuerwerk" }
     ]
   },
   {
     id: "gesundheit",
     name: "Arzt und Gesundheit",
     words: [
-      { noun: "Pflaster", form: "das", picto: 8331 },
-      { noun: "Tablette", form: "die", picto: 34565 },
-      { noun: "Fieberthermometer", form: "das", picto: 32051 },
-      { noun: "Spritze", form: "die", picto: 2960 },
-      { noun: "Verband", form: "der", picto: 6243 },
-      { noun: "Rollstuhl", form: "der", picto: 6212 },
-      { noun: "Krankenhaus", form: "das", picto: 3116 },
-      { noun: "Krücke", form: "die", picto: 8361 },
-      { noun: "Taschentuch", form: "das", picto: 17284 },
-      { noun: "Zahnpasta", form: "die", picto: 2858 },
-      { noun: "Brille", form: "die", picto: 3329 },
-      { noun: "Arztkoffer", form: "der", picto: 2930 }
+      { noun: "Pflaster", form: "das", bildwort: "pflaster" },
+      { noun: "Tablette", form: "die", bildwort: "tablette" },
+      { noun: "Fieberthermometer", form: "das", bildwort: "fieberthermometer" },
+      { noun: "Spritze", form: "die", bildwort: "spritze" },
+      { noun: "Verband", form: "der", bildwort: "verband" },
+      { noun: "Rollstuhl", form: "der", bildwort: "rollstuhl" },
+      { noun: "Krankenhaus", form: "das", bildwort: "krankenhaus" },
+      { noun: "Krücke", form: "die", bildwort: "kruecke" },
+      { noun: "Taschentuch", form: "das", bildwort: "taschentuch" },
+      { noun: "Zahnpasta", form: "die", bildwort: "zahnpasta" },
+      { noun: "Brille", form: "die", bildwort: "brille" },
+      { noun: "Arztkoffer", form: "der", bildwort: "arztkoffer" }
     ]
   },
   {
     id: "haushalt-werkzeug",
     name: "Haushalt und Werkzeug",
     words: [
-      { noun: "Besen", form: "der", picto: 2693 },
-      { noun: "Eimer", form: "der", picto: 2725 },
-      { noun: "Staubsauger", form: "der", picto: 3227 },
-      { noun: "Schwamm", form: "der", picto: 2749 },
-      { noun: "Waschmaschine", form: "die", picto: 2442 },
-      { noun: "Bügeleisen", form: "das", picto: 2528 },
-      { noun: "Hammer", form: "der", picto: 2922 },
-      { noun: "Säge", form: "die", picto: 2799 },
-      { noun: "Zange", form: "die", picto: 2644 },
-      { noun: "Schraubenzieher", form: "der", picto: 2736 },
-      { noun: "Nagel", form: "der", picto: 8306 },
-      { noun: "Leiter", form: "die", picto: 2743 }
+      { noun: "Besen", form: "der", bildwort: "besen" },
+      { noun: "Eimer", form: "der", bildwort: "eimer" },
+      { noun: "Staubsauger", form: "der", bildwort: "staubsauger" },
+      { noun: "Schwamm", form: "der", bildwort: "schwamm" },
+      { noun: "Waschmaschine", form: "die", bildwort: "waschmaschine" },
+      { noun: "Bügeleisen", form: "das", bildwort: "buegeleisen" },
+      { noun: "Hammer", form: "der", bildwort: "hammer" },
+      { noun: "Säge", form: "die", bildwort: "saege" },
+      { noun: "Zange", form: "die", bildwort: "zange" },
+      { noun: "Schraubenzieher", form: "der", bildwort: "schraubenzieher" },
+      { noun: "Nagel", form: "der", bildwort: "nagel" },
+      { noun: "Leiter", form: "die", bildwort: "leiter" }
     ]
   },
   {

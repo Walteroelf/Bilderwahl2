@@ -12,28 +12,28 @@
 const PROFILES_KEY = "bilderwahl-kinder";
 const ACTIVE_PROFILE_KEY = "bilderwahl-aktives-kind";
 
-// Tiere als Symbole – die Bilder liegen schon in pictos/
+// Tiere als Symbole – die Bilder liegen schon in bildwort/
 const PROFILE_ANIMALS = [
-  { id: "hund", name: "Hund", picto: 2517 },
-  { id: "katze", name: "Katze", picto: 2406 },
-  { id: "maus", name: "Maus", picto: 2546 },
-  { id: "pferd", name: "Pferd", picto: 2294 },
-  { id: "kuh", name: "Kuh", picto: 2609 },
-  { id: "schwein", name: "Schwein", picto: 2327 },
-  { id: "schaf", name: "Schaf", picto: 2489 },
-  { id: "ente", name: "Ente", picto: 2563 },
-  { id: "huhn", name: "Huhn", picto: 2403 },
-  { id: "hase", name: "Hase", picto: 2351 },
-  { id: "loewe", name: "Löwe", picto: 2449 },
-  { id: "elefant", name: "Elefant", picto: 2372 },
-  { id: "giraffe", name: "Giraffe", picto: 2437 },
-  { id: "affe", name: "Affe", picto: 2477 },
-  { id: "zebra", name: "Zebra", picto: 2324 },
-  { id: "pinguin", name: "Pinguin", picto: 3243 },
-  { id: "igel", name: "Igel", picto: 26829 },
-  { id: "frosch", name: "Frosch", picto: 2543 },
-  { id: "schmetterling", name: "Schmetterling", picto: 2465 },
-  { id: "marienkaefer", name: "Marienkäfer", picto: 2924 }
+  { id: "hund", name: "Hund", bildwort: "hund" },
+  { id: "katze", name: "Katze", bildwort: "katze" },
+  { id: "maus", name: "Maus", bildwort: "maus" },
+  { id: "pferd", name: "Pferd", bildwort: "pferd" },
+  { id: "kuh", name: "Kuh", bildwort: "kuh" },
+  { id: "schwein", name: "Schwein", bildwort: "schwein" },
+  { id: "schaf", name: "Schaf", bildwort: "schaf" },
+  { id: "ente", name: "Ente", bildwort: "ente" },
+  { id: "huhn", name: "Huhn", bildwort: "huhn" },
+  { id: "hase", name: "Hase", bildwort: "hase" },
+  { id: "loewe", name: "Löwe", bildwort: "loewe" },
+  { id: "elefant", name: "Elefant", bildwort: "elefant" },
+  { id: "giraffe", name: "Giraffe", bildwort: "giraffe" },
+  { id: "affe", name: "Affe", bildwort: "affe" },
+  { id: "zebra", name: "Zebra", bildwort: "zebra" },
+  { id: "pinguin", name: "Pinguin", bildwort: "pinguin" },
+  { id: "igel", name: "Igel", bildwort: "igel" },
+  { id: "frosch", name: "Frosch", bildwort: "frosch" },
+  { id: "schmetterling", name: "Schmetterling", bildwort: "schmetterling" },
+  { id: "marienkaefer", name: "Marienkäfer", bildwort: "marienkaefer" }
 ];
 
 let profiles = loadProfiles();
@@ -126,7 +126,7 @@ function profileKey(profileId, key) {
 // Kleines Tier-Bild für Knöpfe und Kopf
 function buildAnimalImage(animalId, className) {
   const img = document.createElement("img");
-  img.src = getPictogramUrl(getAnimal(animalId).picto);
+  img.src = getSymbolUrl(getAnimal(animalId).bildwort);
   img.alt = "";
   if (className) img.className = className;
   return img;

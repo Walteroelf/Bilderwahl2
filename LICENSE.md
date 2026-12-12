@@ -18,7 +18,6 @@ Dieses Werk steht unter der Lizenz **Creative Commons Namensnennung – Nicht ko
 
 Diese Bestandteile stammen nicht von Walteroelf und behalten ihre eigene Lizenz:
 
-- **Piktogramme** (`pictos/`): ARASAAC, Autor Sergio Palao, Eigentum Regierung von Aragón, Lizenz CC BY-NC-SA 4.0 (https://arasaac.org)
-- **Symbole der Tätigkeiten** (`bildwort/`): BildWort von Christian Urff, https://symbole.urff.app, Lizenz CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), mit KI erstellte Motive, unverändert übernommen
+- **Symbole** (`bildwort/`): [symbole.urff.app](https://symbole.urff.app) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (BildWort von Christian Urff, mit KI erstellte Motive). Eigene Änderungen: Schuhe, Socken und Handschuhe zu Paaren zusammengesetzt; Tomate, Karotte, Erdbeere, Kartoffel, Banane und Tablette als Einzelstück freigestellt (teils mit ergänztem Umriss)
 - **Sprachaufnahmen** (`audio/`): Stimme Thorsten-Voice von Thorsten Müller, Datensatz CC0
 - **Schriften** (`schriften/`): Andika (SIL International), SIL Open Font License 1.1

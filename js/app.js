@@ -173,7 +173,7 @@ let statsWords = [];
 /* ---------- Start ---------- */
 
 applySettingsToForm();
-document.getElementById("homeCredit").innerHTML = ARASAAC_CREDIT_HTML + "<br>" + BILDWORT_CREDIT_HTML;
+document.getElementById("homeCredit").innerHTML = BILDWORT_CREDIT_HTML;
 requestPersistentStorage();
 
 // Erst starten, wenn alle Skripte geladen sind (auch die weiter unten)
@@ -364,23 +364,26 @@ async function installMissingLibraryFields() {
   setupInfo.classList.add("hidden");
 }
 
-// Schon angelegte Wortfelder bekommen die neuen BildWort-Bilder. Wörter und
-// Lernstand bleiben; eigene Bilder werden nicht angefasst.
+// Mitgelieferte Bilder aus älteren Versionen (ARASAAC) gegen die BildWort-Symbole
+// tauschen – auch in Kopien. Wörter und Lernstand bleiben; eigene Bilder und
+// umbenannte Wörter werden nicht angefasst.
 async function updateLibraryImages(sets) {
-  for (const set of sets) {
-    const field = WORD_FIELDS.find(item => item.id === set.libraryId);
-    if (!field || !field.words.some(word => word.bildwort)) continue;
+  const symbols = new Map(WORD_FIELDS.flatMap(field => field.words).map(word => [word.noun, word]));
 
+  for (const set of sets) {
     const words = await getWordsOfSet(set.id);
+    const old = words.filter(word => word.credit === "ARASAAC" && symbols.has(word.noun));
+    if (old.length === 0) continue;
+
+    setupInfo.textContent = "Neue Bilder werden geladen …";
+    setupInfo.classList.remove("hidden");
+
     let changed = false;
 
-    for (const word of words) {
-      const source = field.words.find(item => item.bildwort && item.noun === word.noun);
-      if (!source || word.credit !== "ARASAAC") continue;
-
+    await Promise.all(old.map(async word => {
       try {
-        const response = await fetch(getWordImageUrl(source));
-        if (!response.ok) continue;
+        const response = await fetch(getWordImageUrl(symbols.get(word.noun)));
+        if (!response.ok) return;
 
         word.image = await response.blob();
         word.credit = "BildWort";
@@ -389,10 +392,12 @@ async function updateLibraryImages(sets) {
         // Ohne Internet bleibt das bisherige Bild bis zum nächsten Start
         console.warn("Neues Bild noch nicht geladen:", word.noun, error);
       }
-    }
+    }));
 
     if (changed) await saveSet(set, words);
   }
+
+  setupInfo.classList.add("hidden");
 }
 
 async function addWordFieldAsSet(field) {
@@ -407,7 +412,7 @@ async function addWordFieldAsSet(field) {
       form: word.form,
       image: await response.blob(),
       audio: null,
-      credit: word.bildwort ? "BildWort" : "ARASAAC",
+      credit: "BildWort",
       third: word.third || null
     };
   }));
@@ -611,8 +616,8 @@ async function showField(setId) {
   fieldTitle.textContent = set.name;
   fieldInfo.innerHTML = words.length + " Wörter" +
     (set.libraryId ? " · mitgeliefert" : " · eigenes Wortfeld") +
-    (usesArasaac ? " · Piktogramme: ARASAAC" : "") +
-    (words.some(word => word.credit === "BildWort") ? " · Symbole: symbole.urff.app (CC BY 4.0)" : "") +
+    (usesArasaac ? " · " + ARASAAC_CREDIT_HTML : "") +
+    (words.some(word => word.credit === "BildWort") ? " · Symbole: " + BILDWORT_LINKS : "") +
     (missing > 0 ? " · <span class=\"warning\">" + missing + " ohne Artikel (werden nicht geübt)</span>" : "");
 
   fieldImageUrls.forEach(url => URL.revokeObjectURL(url));
